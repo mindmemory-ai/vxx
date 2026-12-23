@@ -11,6 +11,9 @@ __pycache__/
 # agent-generated docs (internal)
 internal_docs/
 
+# machine-specific local config (use config/example.yaml as a template)
+config/local.yaml
+
 # runtime data & artifacts
 inbox/
 store/

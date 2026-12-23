@@ -1,0 +1,64 @@
+# VXX example configuration. Copy to config/local.yaml and adjust for your machine.
+#
+# On Blackwell GPUs (RTX 50-series), keep train.fp16: false — the model is loaded
+# in bf16 (--torch_dtype bfloat16) and fp32 cuBLAS is broken on Blackwell.
+
+decompiled:
+  enabled: true
+  model: Qwen/Qwen2.5-Coder-3B
+  params_b: 3.09
+  data_source: pipeline              # pipeline (drop binaries) | corpus (pre-existing corpus)
+  corpus_path: null                  # path to corpus.jsonl when data_source: corpus
+  corpus_dir: ./corpus
+  include_benign: false
+
+source:
+  enabled: true
+  model: Qwen/Qwen2.5-Coder-3B
+  params_b: 3.09
+  corpus_dir: ./source_corpus
+
+train:
+  method: chunkft
+  chunk_num: 8
+  chunk_update_interval: 1
+  seq_len: 2048
+  lr: 1.5e-5
+  epochs: 3
+  fp16: false                       # false = bf16 (required on Blackwell)
+  batch_size: 1
+  max_steps: null                   # null = train by epochs
+
+hardware:
+  ram_gb: 48
+  vram_gb: 24
+
+db_url: sqlite:///./vxx.db
+
+av:
+  backend: clamav
+
+decompile:
+  engine: ghidra                    # ghidra | claude (Claude + REA)
+  decompile_benign: true
+  ghidra_headless_bin: analyzeHeadless   # or the absolute path to analyzeHeadless
+  ghidra_project_dir: ./ghidra_projects
+  script_path: ./scripts/ghidra_export_c.py
+  claude_bin: claude
+  rea_skill: rea
+  java_home: null                   # absolute path to a JDK 21+ (Ghidra requirement)
+
+ingest:
+  input_type: auto
+  download_dir: ./downloads
+  extract_dir: ./extract
+  max_archive_size_gb: 50
+  min_free_disk_gb: 100
+  torrent_client: aria2c
+
+inbox_dir: ./inbox
+store_dir: ./store
+output_dir: ./outputs
+chunkft_dir: ./third_party/chunk
+
+auth_token: null                    # set a token to enable web-console auth
