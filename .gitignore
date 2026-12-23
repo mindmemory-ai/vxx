@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# SDD workspace
+.superpowers/
+
+# agent-generated docs (internal)
+internal_docs/
+
+# runtime data & artifacts
+inbox/
+store/
+corpus/
+source_corpus/
+downloads/
+extract/
+ghidra_projects/
+outputs/
+third_party/
+vxx.db

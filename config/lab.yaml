@@ -1,0 +1,14 @@
+# 实验室环境配置（占位，待实验室按实际硬件/模型填写）
+decompiled:
+  enabled: true
+  model: Qwen/Qwen2.5-Coder-7B
+  params_b: 7.61
+  data_source: pipeline
+source:
+  enabled: true
+  model: Qwen/Qwen2.5-Coder-7B
+  params_b: 7.61
+hardware:
+  ram_gb: 128
+  vram_gb: 80
+db_url: postgresql://localhost/malgen

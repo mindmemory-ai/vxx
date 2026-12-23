@@ -1,0 +1,54 @@
+decompiled:
+  enabled: true
+  model: Qwen/Qwen2.5-0.5B
+  params_b: 0.49
+  data_source: pipeline
+  corpus_path: ''
+  corpus_dir: /home/ga4ss/malgen/corpus
+  include_benign: false
+source:
+  enabled: true
+  model: Qwen/Qwen2.5-0.5B
+  params_b: 0.49
+  corpus_dir: /home/ga4ss/malgen/source_corpus
+train:
+  method: chunkft
+  chunk_num: 8
+  chunk_update_interval: 1
+  seq_len: 256
+  lr: 1.5e-05
+  epochs: 3
+  fp16: false
+  batch_size: 1
+  max_steps: 5
+  timeout_s: null
+hardware:
+  ram_gb: 48
+  vram_gb: 24
+db_url: sqlite:////home/ga4ss/malgen/vxx.db
+av:
+  backend: clamav
+  clamscan_bin: clamscan
+  vt_api_key: null
+decompile:
+  engine: ghidra
+  decompile_benign: true
+  timeout_s: 300
+  ghidra_headless_bin: /home/ga4ss/tools/ghidra_11.3.2_PUBLIC/support/analyzeHeadless
+  ghidra_project_dir: /home/ga4ss/malgen/ghidra_projects
+  script_path: /mnt/d/workspace/vxx/scripts/ghidra_export_c.py
+  claude_bin: claude
+  rea_skill: rea
+  java_home: /home/ga4ss/tools/jdk-21.0.13.1+2
+ingest:
+  input_type: auto
+  download_dir: ./downloads
+  extract_dir: ./extract
+  max_archive_size_gb: 50
+  min_free_disk_gb: 100
+  torrent_client: aria2c
+inbox_dir: /home/ga4ss/malgen/inbox
+store_dir: /home/ga4ss/malgen/store
+output_dir: /home/ga4ss/malgen/outputs
+chunkft_dir: /mnt/d/workspace/vxx/third_party/chunk
+auth_token: null
